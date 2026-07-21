@@ -1,0 +1,2 @@
+type ServiceCardProps = { number: string; title: string; description: string };
+export default function ServiceCard({ number, title, description }: ServiceCardProps) { return <article className="group rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition hover:-translate-y-1 hover:border-accent/50 hover:bg-white/[0.06]"><p className="text-xs font-medium tracking-[0.18em] text-accent">{number}</p><h3 className="mt-12 text-xl font-medium tracking-[-0.03em] text-white">{title}</h3><p className="mt-3 leading-6 text-white/55">{description}</p></article>; }
