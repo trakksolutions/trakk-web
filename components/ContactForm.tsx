@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { addDoc, collection, serverTimestamp } from "firebase/firestore";
+import { db } from "@/lib/firebase";
 
 type ContactFormState = {
   nombre: string;
@@ -22,18 +24,10 @@ export default function ContactForm() {
     setErrorMessage("");
 
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+      await addDoc(collection(db, "contactos"), {
+        ...form,
+        createdAt: serverTimestamp(),
       });
-
-      const result = await response.json();
-      if (!response.ok) {
-        setErrorMessage(result.error || "Hubo un problema al enviar el formulario.");
-        setStatus("error");
-        return;
-      }
 
       setForm(initialState);
       setStatus("success");
