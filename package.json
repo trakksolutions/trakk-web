@@ -7,11 +7,10 @@
     "build": "next build",
     "export:build": "next build",
     "start": "next start",
-    "deploy:firebase": "npm run build && cd functions && npm install && npm run build && cd .. && npx firebase-tools deploy",
+    "deploy:firebase": "npm run build && npx firebase-tools deploy --only hosting",
     "lint": "eslint"
   },
   "dependencies": {
-    "firebase": "^11.10.0",
     "firebase-admin": "^14.2.0",
     "next": "16.2.10",
     "react": "19.2.4",
